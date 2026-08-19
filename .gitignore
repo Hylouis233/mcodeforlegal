@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Matter workspaces and reports are user data, not part of the plugin.
+# Root-anchored so the demo matter under examples/ stays committed.
+/matters/
+/contracts/renewal-register.yaml
+/reports/
+/verification-log.md
+
+# Never commit credentials
+*.env
+.env
+
+# OS
+.DS_Store
+Thumbs.db

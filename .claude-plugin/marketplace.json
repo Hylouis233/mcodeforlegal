@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mcodeforlegal",
+  "owner": {"name": "Hylouis233"},
+  "metadata": {"version": "0.2.0", "description": "Open Legal — Greater China：大中华区法律实务插件集（合同审查/诉讼/数据合规/公司治理/劳动/知产/法条核验）"},
+  "plugins": [
+    {"name": "legal-core", "displayName": "Legal Core", "source": "./plugins/legal-core", "description": "法律共享骨架：执业画像、guardrails、事项工作台、法条/案例/引用核验、数据源 connector、表格审查", "author": {"name": "Hylouis233"}},
+    {"name": "contract-review-cn", "displayName": "Contract Review (CN)", "source": "./plugins/contract-review-cn", "description": "合同审查旗舰场景：路由器分发、NDA/买卖/借款/租赁/技术/服务六类专项审查、风险条款库、三色分桶 memo", "author": {"name": "Hylouis233"}},
+    {"name": "litigation-cn", "displayName": "Litigation (CN)", "source": "./plugins/litigation-cn", "description": "诉讼支持：事项立案、律师函（七项前置门禁）、起诉状要点、证据清单", "author": {"name": "Hylouis233"}},
+    {"name": "data-compliance-cn", "displayName": "Data Compliance (CN)", "source": "./plugins/data-compliance-cn", "description": "数据合规（PIPL/DSL/CSL）：个保影响评估、数据出境三路径、隐私政策审查、泄露应急响应", "author": {"name": "Hylouis233"}},
+    {"name": "corporate-cn", "displayName": "Corporate (CN)", "source": "./plugins/corporate-cn", "description": "公司治理（2023 公司法）：章程与股东协议审查、决议合规、注册资本五年实缴", "author": {"name": "Hylouis233"}},
+    {"name": "labor-cn", "displayName": "Labor & Employment (CN)", "source": "./plugins/labor-cn", "description": "劳动用工：劳动合同审查、解除/裁员合规评估、仲裁材料准备、规章制度民主程序", "author": {"name": "Hylouis233"}},
+    {"name": "ip-cn", "displayName": "IP (CN)", "source": "./plugins/ip-cn", "description": "知识产权：商标申请准备、技术交底审查、IP 归属条款、软著登记", "author": {"name": "Hylouis233"}}
+  ]
+}

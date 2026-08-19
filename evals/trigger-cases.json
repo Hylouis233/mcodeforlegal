@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "lg-001",
+      "utterance": "第一次用这个插件，帮我把执业画像设置一下，从头开始访谈吧。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "cold-start-interview",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-002",
+      "utterance": "帮我检查一下数据源配置生效没，北大法宝的 token 到底好使不？",
+      "expected_plugin": "legal-core",
+      "expected_skill": "cold-start-interview",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-003",
+      "utterance": "我刚拿到律师证，帮我把画像里的角色更新一下。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "customize",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-004",
+      "utterance": "我们所换行业方向了，红线条款和输出偏好都帮我重新调一下。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "customize",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-005",
+      "utterance": "帮我开个新案子，登记到事项登记簿里。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "matter-workspace",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-006",
+      "utterance": "看看我手上现在在办哪些事项？把结了的那两个归档。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "matter-workspace",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-007",
+      "utterance": "帮我查一下，公司违法约定试用期，法律上是怎么规定的？有没有相关司法解释？",
+      "expected_plugin": "legal-core",
+      "expected_skill": "legal-research",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-008",
+      "utterance": "帮我做个法律调研：数据出境安全评估的监管依据都有哪些？",
+      "expected_plugin": "legal-core",
+      "expected_skill": "legal-research",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-009",
+      "utterance": "民法典第153条现在还有效吗？帮我核验一下。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-010",
+      "utterance": "我引的这条消费者权益保护法是不是已经修正过了？帮我确认下现行状态。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-011",
+      "utterance": "（2020）最高法民申6825号这个案号是真的吗？帮我查证一下。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "case-verify",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-012",
+      "utterance": "指导性案例第24号现在还能引用吗？帮我核实一下这个案例靠不靠谱。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "case-verify",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-013",
+      "utterance": "这三十份销售合同的付款条款，帮我逐份拉个表核对一遍。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "tabular-review",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-014",
+      "utterance": "帮我把这批劳动合同按清单逐项过一遍，出个对照表。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "tabular-review",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-015",
+      "utterance": "帮我审一份合同，对方刚发过来的，我把文本贴给你。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-016",
+      "utterance": "看看这份协议有没有问题，能不能签？",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-017",
+      "utterance": "帮我过一遍这份 NDA，看有没有坑。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-018",
+      "utterance": "审完了，用大白话给我老板整个一页纸，说说这份合同的核心点和风险。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "contract-summary",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-019",
+      "utterance": "帮我出个业务版摘要，销售看得懂的那种，别整法言法语。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "contract-summary",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-020",
+      "utterance": "客户欠货款一直要不回来，我想起诉，帮我登记一下这个纠纷。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "matter-intake",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-021",
+      "utterance": "我们被起诉了，法院材料都收到了，帮我理一理情况立个项。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "matter-intake",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-022",
+      "utterance": "帮我写封律师函，催对方把拖欠的工程款付了。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "demand-draft-cn",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-023",
+      "utterance": "帮我起草一份正式的催告函，通知对方限期履行合同义务。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "demand-draft-cn",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-024",
+      "utterance": "帮我列个民事起诉状的大纲，案由是买卖合同纠纷。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "complaint-outline",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-025",
+      "utterance": "准备起诉了，起诉状的结构帮我搭一下，事实与理由那块重点写。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "complaint-outline",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-026",
+      "utterance": "帮我把这个案子的证据材料整理成一份证据清单，标好每份证据的证明目的。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "evidence-list",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-027",
+      "utterance": "立案要用，把我手上这些合同、转账记录、聊天记录做成规范的证据目录。",
+      "expected_plugin": "litigation-cn",
+      "expected_skill": "evidence-list",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-028",
+      "utterance": "我们新上的功能要收集用户人脸信息，帮我做个个人信息保护影响评估。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 pipl-assessment。"
+    },
+    {
+      "id": "lg-029",
+      "utterance": "这个营销活动要处理一批会员数据，PIPL 评估先帮我走一遍。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 pipl-assessment。"
+    },
+    {
+      "id": "lg-030",
+      "utterance": "我们要把国内用户数据同步到海外总部的服务器，帮我评估一下数据出境合规。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 data-export-assessment。"
+    },
+    {
+      "id": "lg-031",
+      "utterance": "境外母公司要调取我们的员工数据，这算不算数据出境？帮我做个出境评估。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 data-export-assessment。"
+    },
+    {
+      "id": "lg-032",
+      "utterance": "帮我们审一下 App 的隐私政策，看有没有不合规的地方。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 privacy-policy-review。"
+    },
+    {
+      "id": "lg-033",
+      "utterance": "隐私政策更新了一版，帮我对照个保法的要求过一遍。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 privacy-policy-review。"
+    },
+    {
+      "id": "lg-034",
+      "utterance": "我们数据库疑似泄露了，用户手机号可能外流，帮我启动数据事件应急响应。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 data-incident-response。"
+    },
+    {
+      "id": "lg-035",
+      "utterance": "出了个安全事件，帮我理一份泄露应对和监管报告的处置流程。",
+      "expected_plugin": "data-compliance-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 data-incident-response。"
+    },
+    {
+      "id": "lg-036",
+      "utterance": "帮我审一下这份公司章程，表决权条款有没有问题。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 company-charter-review。"
+    },
+    {
+      "id": "lg-037",
+      "utterance": "这份章程修正案帮我过一遍，看看跟公司法有没有冲突。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 company-charter-review。"
+    },
+    {
+      "id": "lg-038",
+      "utterance": "这份股东协议帮我审一下，特别是回购和对赌条款。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 shareholder-agreement-review。"
+    },
+    {
+      "id": "lg-039",
+      "utterance": "几个创始人要签股东协议，帮我看看一票否决权那条坑不坑。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 shareholder-agreement-review。"
+    },
+    {
+      "id": "lg-040",
+      "utterance": "帮我起草一份董事会决议，内容是聘任新的总经理。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 board-resolution。"
+    },
+    {
+      "id": "lg-041",
+      "utterance": "这份董事会决议的表决程序帮我看看合不合规。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 board-resolution。"
+    },
+    {
+      "id": "lg-042",
+      "utterance": "有个股东认缴了出资一直没实缴，帮我分析下怎么催缴。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 capital-contribution。"
+    },
+    {
+      "id": "lg-043",
+      "utterance": "帮我看看这个以知识产权出资的方案，评估一下出资合规问题。",
+      "expected_plugin": "corporate-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 capital-contribution。"
+    },
+    {
+      "id": "lg-044",
+      "utterance": "帮我审一下这份劳动合同，竞业限制和试用期条款重点看。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 labor-contract-review。"
+    },
+    {
+      "id": "lg-045",
+      "utterance": "这份 Offer 和劳动合同帮我过一遍，有没有对员工不利的坑。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 labor-contract-review。"
+    },
+    {
+      "id": "lg-046",
+      "utterance": "我们准备辞退一个绩效不达标的员工，帮我评估下解除的法律风险和赔偿。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 termination-assessment。"
+    },
+    {
+      "id": "lg-047",
+      "utterance": "员工连续旷工五天了，能直接开除吗？帮我做个解除评估。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 termination-assessment。"
+    },
+    {
+      "id": "lg-048",
+      "utterance": "员工申请劳动仲裁了，下个月开庭，帮我准备应诉材料。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 labor-arbitration-prep。"
+    },
+    {
+      "id": "lg-049",
+      "utterance": "我们想去申请劳动仲裁追讨加班费，帮我梳理一下仲裁请求和证据。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 labor-arbitration-prep。"
+    },
+    {
+      "id": "lg-050",
+      "utterance": "帮我们审一下员工手册，考勤和奖惩制度那块有没有法律风险。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 employee-handbook-review。"
+    },
+    {
+      "id": "lg-051",
+      "utterance": "员工手册修订稿帮我过一遍，民主程序的要求也帮我核一下。",
+      "expected_plugin": "labor-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 employee-handbook-review。"
+    },
+    {
+      "id": "lg-052",
+      "utterance": "我们想起个新品牌叫'澜庭'，帮我做个商标检索准备，看看有没有近似的在先商标。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 trademark-search-prep。"
+    },
+    {
+      "id": "lg-053",
+      "utterance": "申请商标前帮我理一理，要查哪些类别、怎么查。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 trademark-search-prep。"
+    },
+    {
+      "id": "lg-054",
+      "utterance": "帮我审一下这份技术交底书，看写清楚了没、能不能直接报专利。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 patent-disclosure-review。"
+    },
+    {
+      "id": "lg-055",
+      "utterance": "研发给了份专利交底材料，帮我看看创新点披露得够不够。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 patent-disclosure-review。"
+    },
+    {
+      "id": "lg-056",
+      "utterance": "这份专利转让协议帮我审一下，权属和价款条款重点看。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 ip-assignment-review。"
+    },
+    {
+      "id": "lg-057",
+      "utterance": "我们要收购一个商标，转让协议帮我过一遍。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 ip-assignment-review。"
+    },
+    {
+      "id": "lg-058",
+      "utterance": "帮我看看软著登记的鉴别材料怎么准备，源代码文档有什么格式要求？",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 software-copyright。"
+    },
+    {
+      "id": "lg-059",
+      "utterance": "我们这套系统要登记软件著作权，帮我理一下申请材料和注意事项。",
+      "expected_plugin": "ip-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "应经 review 路由器分发到 software-copyright。"
+    },
+    {
+      "id": "lg-060",
+      "utterance": "《劳动合同法实施条例》这个规定废止了吗？帮我确认一下时效。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": false,
+      "note": "问的是单一法条的现行有效性，应触发 statute-verify；legal-research（开放式法律检索）不应触发。"
+    },
+    {
+      "id": "lg-061",
+      "utterance": "帮我查查（2021）京03民终12345号这个案子是不是真的存在。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "case-verify",
+      "should_trigger": false,
+      "note": "核验单个案号真伪应触发 case-verify；legal-research 不应触发。"
+    },
+    {
+      "id": "lg-062",
+      "utterance": "审查结论已经有了，帮我出一份给业务看的一页纸摘要。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "contract-summary",
+      "should_trigger": false,
+      "note": "审查已完成、要的是业务版摘要；review（重新审查）不应触发。"
+    },
+    {
+      "id": "lg-063",
+      "utterance": "把这份签完的合同登记成一个事项，后续的续期我好跟着。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "matter-workspace",
+      "should_trigger": false,
+      "note": "事项登记归档走 matter-workspace；review（合同审查）与 renewal-tracker（库技能）均不应触发。"
+    },
+    {
+      "id": "lg-064",
+      "utterance": "律师函草稿里引的那几条法条，帮我核一下现在还有没有效。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": false,
+      "note": "草稿已存在、任务是核法条时效；demand-draft-cn（起草函件）不应触发。"
+    },
+    {
+      "id": "lg-065",
+      "utterance": "这个纠纷我们跟对方和解了，把这个事项结了归档吧。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "matter-workspace",
+      "should_trigger": false,
+      "note": "结项归档走 matter-workspace；matter-intake（新纠纷立案）不应触发。"
+    },
+    {
+      "id": "lg-066",
+      "utterance": "这份数据处理协议（DPA）帮我审一下，看能不能签。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "DPA 虽涉数据合规，但作为合同文本先走 review 路由器；pipl-assessment 等合规评估技能不应直接触发。"
+    },
+    {
+      "id": "lg-067",
+      "utterance": "隐私政策里引的《个人信息保护法》条文，帮我确认下是不是最新有效的。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": false,
+      "note": "任务是核条文时效而非审查政策文本；privacy-policy-review 不应触发。"
+    },
+    {
+      "id": "lg-068",
+      "utterance": "公司章程里引用的公司法条款，帮我核对下是不是现行有效的版本。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": false,
+      "note": "核引用条文时效走 statute-verify；company-charter-review（章程整体审查）不应触发。"
+    },
+    {
+      "id": "lg-069",
+      "utterance": "这份增资扩股协议帮我审一下，看能不能签。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "投资类协议文本审查先走 review 路由；capital-contribution（出资专项分析）不应直接触发。"
+    },
+    {
+      "id": "lg-070",
+      "utterance": "违法解除劳动合同的赔偿金怎么算，N+1 还是 2N？帮我查查法律依据。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "legal-research",
+      "should_trigger": false,
+      "note": "开放式法律问题检索走 legal-research；termination-assessment（个案解除评估）不应触发。"
+    },
+    {
+      "id": "lg-071",
+      "utterance": "这份劳务外包协议帮我看看有没有问题。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "劳务外包协议属合同文本审查，走 review 路由；labor-contract-review（劳动合同专项）不应触发。"
+    },
+    {
+      "id": "lg-072",
+      "utterance": "帮我查一下，开源项目用了 GPL 协议，我们商用到底有没有法律风险？有没有相关判例？",
+      "expected_plugin": "legal-core",
+      "expected_skill": "legal-research",
+      "should_trigger": false,
+      "note": "开放式法律调研与判例检索走 legal-research；software-copyright（软著登记事务）不应触发。"
+    },
+    {
+      "id": "lg-073",
+      "utterance": "这份技术开发合同里的知识产权归属条款帮我看看。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "合同中的知产条款随合同文本走 review 路由；ip-assignment-review（权属转让专项）不应触发。"
+    },
+    {
+      "id": "lg-074",
+      "utterance": "对方发来一份保密协议，帮我把把关，看能不能签。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "nda-review 是库技能，由 review 路由器按合同类型加载，不应被用户直接触发。"
+    },
+    {
+      "id": "lg-075",
+      "utterance": "这份设备采购合同帮我审一遍。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "sales-contract-review 是库技能，由 review 路由器加载，不应被用户直接触发。"
+    },
+    {
+      "id": "lg-076",
+      "utterance": "审的时候对照着常见风险条款清单来，违约、管辖、知产归属别漏了。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "risk-clause-database 是供审查技能调用的速查库（库技能），不应直接触发；入口仍是 review。"
+    },
+    {
+      "id": "lg-077",
+      "utterance": "审完要是发现有自动续期条款，记得把到期日登记进续期簿。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "renewal-tracker 由审查技能在收尾时调用（库技能），不应直接触发；主流程是 review。"
+    },
+    {
+      "id": "lg-078",
+      "utterance": "意见书明天要交法院，里面引的法条帮我逐条核一遍真伪和时效。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "statute-verify",
+      "should_trigger": false,
+      "note": "citation-audit 是交付前门禁库技能、由产出技能调用；用户点名逐条核法条，应触发 statute-verify。"
+    },
+    {
+      "id": "lg-079",
+      "utterance": "帮我把这段中文合同条款翻译成英文。",
+      "expected_plugin": null,
+      "expected_skill": null,
+      "should_trigger": false,
+      "note": "纯翻译需求不属于任何 skill 的职责，本仓库所有 skill 均不应触发。"
+    },
+    {
+      "id": "lg-080",
+      "utterance": "我们准备投资一家 SaaS 公司，投资前帮我做个法律尽调，重点是股权和知识产权。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "due-diligence",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-081",
+      "utterance": "收购案下个月签约，目标公司资料室已经开放，帮我按尽调清单把这些文件过一遍，出份尽调报告。",
+      "expected_plugin": "legal-core",
+      "expected_skill": "due-diligence",
+      "should_trigger": true
+    },
+    {
+      "id": "lg-082",
+      "utterance": "审一下这份合同，看有没有坑。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "单份合同文本审查走 contract-review-cn 的 review；due-diligence（面向目标公司的多文档全流程尽调）不应触发。"
+    },
+    {
+      "id": "lg-083",
+      "utterance": "朋友公司要借我们一笔钱周转，这份借款合同帮我审一下，看有没有坑。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "借款合同审查请求；review 路由器应触发并按类型路由至 loan-contract-review。"
+    },
+    {
+      "id": "lg-084",
+      "utterance": "我借了笔钱给供应商，借条和还款计划都在这，帮我把把关。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "借条/还款计划审查请求；review 路由器应触发并路由至 loan-contract-review。"
+    },
+    {
+      "id": "lg-085",
+      "utterance": "我们要租一层办公楼，这份房屋租赁合同帮我看看能不能签。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "租赁合同审查请求；review 路由器应触发并路由至 lease-review。"
+    },
+    {
+      "id": "lg-086",
+      "utterance": "厂房租约要续签，对方发来新版本，帮我过一遍有没有动手脚。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "续租合同审查请求；review 路由器应触发并路由至 lease-review。"
+    },
+    {
+      "id": "lg-087",
+      "utterance": "我们找了个团队做软件开发，这份技术开发合同帮我审一下。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "技术开发合同审查请求；review 路由器应触发并路由至 technology-contract-review。"
+    },
+    {
+      "id": "lg-088",
+      "utterance": "对方要把一项专利许可给我们用，这份技术许可协议帮我看看有没有问题。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "技术许可合同审查请求；review 路由器应触发并路由至 technology-contract-review。"
+    },
+    {
+      "id": "lg-089",
+      "utterance": "这份运营外包服务协议帮我审一遍，SLA 那块重点看。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "服务合同审查请求；review 路由器应触发并路由至 service-contract-review。"
+    },
+    {
+      "id": "lg-090",
+      "utterance": "咨询公司发来的委托服务合同，帮我看看能不能签。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "委托服务合同审查请求；review 路由器应触发并路由至 service-contract-review。"
+    },
+    {
+      "id": "lg-091",
+      "utterance": "这份技术服务合同能签吗？帮我排查下风险。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "技术服务合同审查请求；review 路由器应触发（路由至 technology-contract-review）。"
+    },
+    {
+      "id": "lg-092",
+      "utterance": "看看这份资金拆借协议有没有问题。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": true,
+      "note": "资金拆借协议审查请求；review 路由器应触发（路由至 loan-contract-review）。"
+    },
+    {
+      "id": "lg-093",
+      "utterance": "对方发来一份借款合同，帮我把把关，看能不能签。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "loan-contract-review 是库技能，由 review 路由器按合同类型加载，不应被用户直接触发。"
+    },
+    {
+      "id": "lg-094",
+      "utterance": "这份办公室租赁合同帮我审一下。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "lease-review 是库技能，由 review 路由器按合同类型加载，不应被用户直接触发。"
+    },
+    {
+      "id": "lg-095",
+      "utterance": "这份技术开发合同帮我把把关，看有没有坑。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "technology-contract-review 是库技能，由 review 路由器按合同类型加载，不应被用户直接触发。"
+    },
+    {
+      "id": "lg-096",
+      "utterance": "这份委托服务协议帮我看看有没有问题。",
+      "expected_plugin": "contract-review-cn",
+      "expected_skill": "review",
+      "should_trigger": false,
+      "note": "service-contract-review 是库技能，由 review 路由器按合同类型加载，不应被用户直接触发。"
+    }
+  ]
+}

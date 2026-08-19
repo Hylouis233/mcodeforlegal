@@ -1,0 +1,22 @@
+# matters/_log.yaml —— 事项登记簿
+# 示例数据：教学演示，非真实事项。当事人名称均为虚构。
+# 规则：id 递增不复用；status 只能是 open/pending/closed；
+# 每次 update/close 必须刷新 updated 日期；历史条目不删除。
+- id: 1
+  slug: 2026-001-nda-review
+  title: 甲科技（示例）有限公司与乙数据（示例）有限公司保密协议审查
+  type: 合同审查
+  parties: [甲科技（示例）有限公司, 乙数据（示例）有限公司]
+  status: open
+  opened: '2026-08-10'
+  updated: '2026-08-18'
+  notes: 对方文本含不招揽条款，Scope check 已标 🟡；待业务反馈保密期限立场
+- id: 2
+  slug: 2026-002-employee-consult
+  title: 某部门人员调整方案法律咨询（示例）
+  type: 劳动人事咨询
+  parties: [甲科技（示例）有限公司]
+  status: closed
+  opened: '2026-07-02'
+  updated: '2026-07-20'
+  notes: 已出具备忘录并结项；示例条目，演示 closed 状态与登记簿历史保留

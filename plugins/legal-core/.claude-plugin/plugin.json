@@ -1,0 +1,6 @@
+{
+  "name": "legal-core",
+  "version": "0.2.0",
+  "description": "法律共享骨架：执业画像、guardrails、事项工作台、法条/案例/引用核验、数据源 connector",
+  "author": {"name": "Hylouis233"}
+}

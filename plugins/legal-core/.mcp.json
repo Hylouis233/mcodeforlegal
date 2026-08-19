@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "flk": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/flk_server.py"],
+      "description": "国家法律法规数据库 connector（检索/详情/现行有效性核验），免费，内置"
+    }
+  }
+}

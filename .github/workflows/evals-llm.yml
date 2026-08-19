@@ -1,0 +1,84 @@
+# evals-llm.yml —— 每周定时触发词评测（trigger evals）
+#
+# 每次运行都先跑离线结构校验（evals/run_trigger_evals.py 默认模式，
+# 无需任何凭证，失败即红）。
+#
+# 配置以下仓库 secrets 后，自动加跑 LLM 路由评测（--llm --format json），
+# 报告写入该次运行的 Job Summary（$GITHUB_STEP_SUMMARY）：
+#
+#   EVAL_LLM_BASE_URL  OpenAI 兼容端点，如 https://api.openai.com/v1
+#   EVAL_LLM_API_KEY   该端点的 API key
+#   EVAL_LLM_MODEL     模型名，如 gpt-4o-mini
+#
+# 配置入口：GitHub 仓库 Settings → Secrets and variables → Actions
+#   → New repository secret。
+# secrets 未配置时 LLM 评测步骤自动跳过，工作流不因缺凭证失败；
+# 只配置了部分 secrets 时评测以退出码 2 报配置不完整（见
+# evals/run_trigger_evals.py 文档字符串），请及时补齐或移除。
+
+name: evals-llm
+
+on:
+  schedule:
+    # 每周一 03:23 UTC
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  trigger-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Offline structural validation (always)
+        run: python evals/run_trigger_evals.py
+
+      - name: LLM routing eval (--llm --format json)
+        if: ${{ secrets.EVAL_LLM_BASE_URL != '' }}
+        env:
+          EVAL_LLM_BASE_URL: ${{ secrets.EVAL_LLM_BASE_URL }}
+          EVAL_LLM_API_KEY: ${{ secrets.EVAL_LLM_API_KEY }}
+          EVAL_LLM_MODEL: ${{ secrets.EVAL_LLM_MODEL }}
+        run: |
+          status=0
+          python evals/run_trigger_evals.py --llm --format json > llm-report.json || status=$?
+          python - "$status" <<'PYEOF'
+          import json, os, sys
+
+          status = int(sys.argv[1])
+          lines = ["## Trigger evals — LLM routing", ""]
+          try:
+              with open("llm-report.json", encoding="utf-8") as fh:
+                  report = json.load(fh)
+          except (OSError, json.JSONDecodeError):
+              lines.append(
+                  f"LLM eval exited {status} without a JSON report — check that "
+                  "EVAL_LLM_BASE_URL / EVAL_LLM_API_KEY / EVAL_LLM_MODEL are all configured.")
+              report = None
+          if report:
+              s = report["summary"]
+              fmt = lambda v: "n/a" if v is None else f"{v:.3f}"
+              lines += [
+                  f"- Model: `{report['model']}` (threshold {report['threshold']})",
+                  f"- Cases: {s['total']} total ({s['positive']} positive, "
+                  f"{s['negative']} negative, {s['errors']} errors)",
+                  f"- hit_rate: {fmt(s['hit_rate'])}; "
+                  f"false_trigger_rate: {fmt(s['false_trigger_rate'])}",
+                  f"- Result: **{'PASS' if report['passed'] else 'FAIL'}**",
+                  "",
+                  "<details><summary>Full JSON report</summary>",
+                  "",
+                  "```json",
+                  json.dumps(report, ensure_ascii=False, indent=2),
+                  "```",
+                  "",
+                  "</details>",
+              ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
+          sys.exit(status)
+          PYEOF
