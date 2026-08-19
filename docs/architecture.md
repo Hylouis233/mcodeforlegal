@@ -135,7 +135,7 @@ statute-verify / case-verify / citation-audit 共用同一套引擎骨架（与 
 
 | 层 | 内容 | 接入 | 降级行为 |
 | --- | --- | --- | --- |
-| **免费层**（默认） | 国家法律法规数据库 flk.npc.gov.cn | 内置 stdio connector，开箱即用 | 无（永远可用） |
+| **免费层**（默认） | 国家法律法规数据库 flk.npc.gov.cn | 内置 stdio connector，开箱即用 | 不可用时显式报 `source_unavailable`，不得当作阴性结论 |
 | **商业层**（增强，opt-in） | 北大法宝官方 MCP、聚法 MCP | `enable_pkulaw.py` 握手验证通过后写入 `.mcp.json`（`${PKULAW_TOKEN}` 变量引用）；用户自备授权 | 未启用或凭证失效即不启用，降级到免费层，输出**标注来源缺口**（work-but-ships） |
 | **不做层** | 中国裁判文书网直爬 | 不实现 | 合规红线：不爬取、不协助、不绕过其访问控制 |
 

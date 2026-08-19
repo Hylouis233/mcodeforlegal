@@ -1,6 +1,6 @@
 # 发布指南：mcodeforlegal marketplace
 
-本文面向维护者与贡献者，说明本仓库作为 Claude Code / Kimi Code 插件 marketplace 的发布、版本管理、贡献流程，以及法律内容维护的特殊纪律。使用者安装说明见 [README.md](../README.md) 与下文第 1 节；架构与护栏体系见 [docs/architecture.md](architecture.md)。
+本文面向维护者与贡献者，说明本仓库作为 Claude Code 插件 marketplace 的发布、版本管理、贡献流程，以及法律内容维护的特殊纪律。使用者安装说明见 [README.md](../README.md) 与下文第 1 节；架构与护栏体系见 [docs/architecture.md](architecture.md)。
 
 ## 1. 用户如何安装
 
@@ -26,7 +26,7 @@
 
 - `legal-core` 是共享骨架（执业画像、guardrails、事项工作台、法条/案例/引用核验、数据源 connector），其余场景插件依赖它的契约，应建议用户**先装 legal-core**。
 - marketplace 名 `mcodeforlegal` 来自 `.claude-plugin/marketplace.json` 的 `name` 字段，改名会破坏既有用户的 `@mcodeforlegal` 引用，视为破坏性变更。
-- Kimi Code 支持同一套目录规范（`.claude-plugin/plugin.json`、`skills/*/SKILL.md`、`.mcp.json`），同一仓库无需额外适配。
+- Kimi Code 使用独立的插件规范（`kimi.plugin.json`、`/plugins` 命令），本仓库暂不适配；适配层见后续计划。
 
 ## 2. 版本管理
 
